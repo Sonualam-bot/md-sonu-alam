@@ -7,9 +7,9 @@
   --ink-2: #55534d;
   --ink-3: #8a877e;
   --line: #d9d5ca;
-  --accent: #0b7a45;
+  --accent: #ff4f00;
   --accent-ink: #ffffff;
-  --accent-soft: #9fe3bd;
+  --accent-soft: #ffb38a;
   --shadow: 0 1px 0 rgba(20, 20, 19, 0.04), 0 12px 40px -18px rgba(20, 20, 19, 0.25);
 
   --serif: "Instrument Serif", Georgia, serif;
@@ -29,9 +29,9 @@
   --ink-2: #b4b1a8;
   --ink-3: #7c7a73;
   --line: #2a2926;
-  --accent: #3ddc84;
-  --accent-ink: #0b0b0a;
-  --accent-soft: #1f6b43;
+  --accent: #ff6a24;
+  --accent-ink: #ffffff;
+  --accent-soft: #ffb38a;
   --shadow: 0 1px 0 rgba(0, 0, 0, 0.3), 0 16px 48px -20px rgba(0, 0, 0, 0.8);
 }
 
@@ -144,8 +144,8 @@ main { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 .hero { padding: clamp(56px, 10vw, 120px) 0 0; }
 .hero-meta { display: flex; flex-wrap: wrap; gap: 10px 24px; color: var(--ink-2); margin-bottom: 28px; }
 .status { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
-.pulse { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; }
-.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid var(--accent); animation: ping 2s var(--ease) infinite; }
+.pulse { width: 8px; height: 8px; border-radius: 50%; background: #1fae5b; position: relative; }
+.pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 1px solid #1fae5b; animation: ping 2s var(--ease) infinite; }
 @keyframes ping { from { transform: scale(0.6); opacity: 1; } to { transform: scale(2); opacity: 0; } }
 .hero-title { font: 400 clamp(2.7rem, 8.2vw, 6.6rem)/0.98 var(--serif); letter-spacing: -0.025em; }
 .hero-title .line { display: block; }

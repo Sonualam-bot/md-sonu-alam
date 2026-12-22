@@ -158,7 +158,7 @@ function setupSnakePreview() {
   function render() {
     context.fillStyle = "#141413";
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = "#3ddc84";
+    context.fillStyle = "#ff4f00";
     context.fillRect(food.x * cell + 2, food.y * cell + 2, cell - 4, cell - 4);
     body.forEach((segment, index) => {
       context.fillStyle = index === 0 ? "#f1efe8" : `rgba(241, 239, 232, ${1 - index / (body.length + 4)})`;
