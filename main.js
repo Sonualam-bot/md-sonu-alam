@@ -158,7 +158,7 @@ function setupSnakePreview() {
   function render() {
     context.fillStyle = "#141413";
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.fillStyle = "#ff4f00";
+    context.fillStyle = "#3ddc84";
     context.fillRect(food.x * cell + 2, food.y * cell + 2, cell - 4, cell - 4);
     body.forEach((segment, index) => {
       context.fillStyle = index === 0 ? "#f1efe8" : `rgba(241, 239, 232, ${1 - index / (body.length + 4)})`;
@@ -277,10 +277,17 @@ async function setupGitHub() {
       fetch(`https://api.github.com/users/${GITHUB_USER}/repos?sort=pushed&per_page=12`).then((response) => response.ok ? response.json() : Promise.reject(response.status)),
     ]);
     document.querySelector('[data-gh="public_repos"]').textContent = user.public_repos;
-    const relative = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
-    const ago = (date) => {
-      const days = Math.round((new Date(date) - Date.now()) / 86400000);
-      return Math.abs(days) < 1 ? "today" : Math.abs(days) < 31 ? relative.format(days, "day") : relative.format(Math.round(days / 30), "month");
+    // Exact calendar date of the last push, in Indian time. Rounded "x days ago"
+    // drifted from what GitHub shows, so a real date is clearer.
+    const dayKey = (date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata" }).format(date);
+    const ago = (isoDate) => {
+      const date = new Date(isoDate);
+      const today = new Date();
+      const yesterday = new Date(Date.now() - 86400000);
+      if (dayKey(date) === dayKey(today)) return "today";
+      if (dayKey(date) === dayKey(yesterday)) return "yesterday";
+      const sameYear = date.getFullYear() === today.getFullYear();
+      return new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: sameYear ? undefined : "numeric", timeZone: "Asia/Kolkata" }).format(date);
     };
     const ownRepos = repos.filter((repo) => !repo.fork).slice(0, 5);
     if (ownRepos[0]) document.querySelector('[data-gh="latest"]').textContent = ago(ownRepos[0].pushed_at);
