@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Md Sonu Alam · Full stack engineer, frontend at heart</title>
+  <meta name="description" content="Md Sonu Alam builds fast, real-time web interfaces with React, TypeScript and Node.js. Projects, hackathons, DSA games, engineering logs and resume.">
+  <meta property="og:title" content="Md Sonu Alam · Engineering logbook">
+  <meta property="og:description" content="Interfaces that stay smooth when the data won't.">
+  <meta name="theme-color" content="#f4f2ec">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23ff4f00'/><text x='50%' y='58%' font-family='Georgia' font-size='20' fill='white' text-anchor='middle' dominant-baseline='middle'>a</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    // Set the theme before first paint so there is no flash.
+    (function () {
+      var saved = localStorage.getItem("theme");
+      var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.dataset.theme = dark ? "dark" : "light";
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Back to top"><span class="brand-dot"></span>sonu.alam</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#work">Work</a>
+      <a href="#journey">Journey</a>
+      <a href="#games">Games</a>
+      <a href="#logbook">Logbook</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="topbar-right">
+      <span class="clock mono" id="clock" aria-label="Local time in Bengaluru">BLR --:--</span>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch colour theme">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="sun" d="M12 4V2m0 20v-2m8-8h2M2 12h2m13.66-5.66 1.41-1.41M4.93 19.07l1.41-1.41m0-11.32L4.93 4.93m14.14 14.14-1.41-1.41M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="hero-meta mono reveal">
+        <span class="status"><span class="pulse"></span>Open to roles · joining immediately</span>
+        <span>Bengaluru, India</span>
+      </div>
+      <h1 class="hero-title reveal">
+        <span class="line">Md Sonu Alam builds</span>
+        <span class="line">interfaces that stay <em>smooth</em></span>
+        <span class="line">when the data <em class="strike">won't</em>.</span>
+      </h1>
+      <div class="hero-foot reveal">
+        <p class="lede">Full stack engineer, frontend at heart. 2.5 years shipping React and TypeScript products: real-time dashboards for autonomous vessels, a Next.js SaaS, and side projects I build to understand ideas properly.</p>
+        <div class="fps-card mono" aria-hidden="true">
+          <div class="fps-head"><span>this page, right now</span><span id="fpsValue">60 fps</span></div>
+          <canvas id="fpsCanvas" width="240" height="56"></canvas>
+          <div class="fps-foot"><span>frame budget 16.7 ms</span><span id="fpsFrame">–</span></div>
+        </div>
+      </div>
+      <div class="hero-links reveal">
+        <a class="btn btn-solid" href="#work">See the work <span aria-hidden="true">↓</span></a>
+        <a class="btn" href="assets/MdSonuAlam_Resume.pdf" download>Download resume</a>
+        <div class="socials">
+          <a href="https://github.com/Sonualam-bot" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/mdsonualam/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://x.com/md_sonu_alam" target="_blank" rel="noopener">X</a>
+        </div>
+      </div>
+      <ul class="marquee mono" aria-label="Tools I use">
+        <li>React</li><li>TypeScript</li><li>Next.js</li><li>Node.js</li><li>WebSockets</li><li>PostgreSQL</li><li>OpenLayers</li><li>Jotai</li><li>TanStack Query</li><li>Vitest</li><li>Docker</li><li>Canvas</li>
+      </ul>
+    </section>
+
+    <!-- WORK -->
+    <section class="section" id="work">
+      <div class="section-head reveal">
+        <span class="index mono">§01</span>
+        <h2>Selected work</h2>
+        <p>Every live project opens in a browser window right here. Try one, then pop it out to a new tab if you want more room.</p>
+      </div>
+
+      <ol class="projects">
+        <li class="project reveal">
+          <div class="p-num mono">01</div>
+          <div class="p-body">
+            <h3>Tonight</h3>
+            <p>A real-time two-player game for couples. The server owns all state, so neither partner can see the other's answers before the reveal, not even in the network tab. Survives dropped connections and server restarts.</p>
+            <ul class="tags mono"><li>React</li><li>TypeScript</li><li>Node.js</li><li>WebSockets</li><li>SQLite / Turso</li><li>150+ tests</li></ul>
+          </div>
+          <div class="p-actions">
+            <button class="btn btn-solid" data-preview="https://tonight-swart.vercel.app" data-title="Tonight" data-note="Free server: the first load can take up to a minute while it wakes up.">Preview live</button>
+            <a class="link" href="https://github.com/Sonualam-bot/Tonight" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+
+        <li class="project reveal">
+          <div class="p-num mono">02</div>
+          <div class="p-body">
+            <h3>Neon Bastion</h3>
+            <p>A 50-wave tower defense game on canvas, with a built-in benchmark mode. An enemy index and a spatial grid cut simulation cost from 38 ms to 4.6 ms per frame at 5,000 enemies. Every number is measured and published.</p>
+            <ul class="tags mono"><li>React 19</li><li>TypeScript</li><li>Canvas</li><li>Vitest</li><li>Playwright benchmarks</li></ul>
+          </div>
+          <div class="p-actions">
+            <button class="btn btn-solid" data-preview="https://sonualam-bot.github.io/tower-defense-browser-game/" data-title="Neon Bastion">Preview live</button>
+            <a class="link" href="https://github.com/Sonualam-bot/tower-defense-browser-game" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+
+        <li class="project reveal">
+          <div class="p-num mono">03</div>
+          <div class="p-body">
+            <h3>ClickRush</h3>
+            <p>A 60-second click challenge with sign-up or guest play, and global, daily and weekly leaderboards that update live across tabs.</p>
+            <ul class="tags mono"><li>React</li><li>TypeScript</li><li>Socket.IO</li><li>Express</li><li>MongoDB</li></ul>
+          </div>
+          <div class="p-actions">
+            <button class="btn btn-solid" data-preview="https://click-rush-nine.vercel.app" data-title="ClickRush">Preview live</button>
+            <a class="link" href="https://github.com/Sonualam-bot/click-rush" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+
+        <li class="project reveal">
+          <div class="p-num mono">04</div>
+          <div class="p-body">
+            <h3>Multi-Rate Pricing Calculator</h3>
+            <p>A full stack invoicing app with JWT auth, a layered REST API and unit-tested integer-cent math, so totals never drift from floating-point rounding.</p>
+            <ul class="tags mono"><li>React</li><li>TypeScript</li><li>Express</li><li>MongoDB</li><li>JWT</li></ul>
+          </div>
+          <div class="p-actions">
+            <button class="btn btn-solid" data-preview="https://multi-rate-pricing-calculator-psi.vercel.app" data-title="Multi-Rate Pricing Calculator">Preview live</button>
+            <a class="link" href="https://github.com/Sonualam-bot/multi-rate-pricing-calculator" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+
+        <li class="project reveal">
+          <div class="p-num mono">05</div>
+          <div class="p-body">
+            <h3>Creator Studio</h3>
+            <p>A creator platform front end built from a Figma design: sign-up and login, plus a bookings flow for availability and calls. Runs against a mock backend, so every screen and error state can be demoed.</p>
+            <ul class="tags mono"><li>React</li><li>JavaScript</li><li>Figma to code</li><li>Mock API</li></ul>
+          </div>
+          <div class="p-actions">
+            <button class="btn btn-solid" data-preview="https://creator-studio-reactjs.vercel.app/" data-title="Creator Studio">Preview live</button>
+            <a class="link" href="https://github.com/Sonualam-bot/creator-studio" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+
+        <li class="project reveal">
+          <div class="p-num mono">06</div>
+          <div class="p-body">
+            <h3>Converrto <span class="pill mono">freelance · 2024</span></h3>
+            <p>A Next.js SaaS that turns websites into installable mobile apps. I built 14 dashboard configuration modules, 29 TanStack Query hooks, Firebase auth flows and Stripe subscriptions.</p>
+            <ul class="tags mono"><li>Next.js</li><li>TypeScript</li><li>TanStack Query</li><li>Radix UI</li><li>Firebase</li><li>Stripe</li></ul>
+          </div>
+          <div class="p-actions">
+            <button class="btn btn-solid" data-preview="https://converrto-nextjs.vercel.app" data-title="Converrto">Preview live</button>
+          </div>
+        </li>
+
+        <li class="project reveal">
+          <div class="p-num mono">07</div>
+          <div class="p-body">
+            <h3>Fleetscope <span class="pill mono">in progress</span></h3>
+            <p>A geospatial fleet tracker with simulated vessel telemetry, fading track trails, route drawing and corner-aware popups. A public take on the map work I did professionally.</p>
+            <ul class="tags mono"><li>React</li><li>TypeScript</li><li>OpenLayers</li><li>Redux Toolkit</li></ul>
+          </div>
+          <div class="p-actions">
+            <a class="btn" href="https://github.com/Sonualam-bot/fleetscope" target="_blank" rel="noopener">Code ↗</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- JOURNEY -->
+    <section class="section" id="journey">
+      <div class="section-head reveal">
+        <span class="index mono">§02</span>
+        <h2>The journey so far</h2>
+        <p>From #100DaysOfCode to real-time systems on the water.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="t-item reveal">
+          <span class="t-date mono">2019 – 2022</span>
+          <div><h3>BCA, DHSK College, Dibrugarh</h3><p>Bachelor of Computer Applications, CGPA 8.02. First taste of programming.</p></div>
+        </li>
+        <li class="t-item reveal">
+          <span class="t-date mono">Late 2022</span>
+          <div><h3>#100DaysOfCode</h3><p>Daily public logs on X: ES6, my first React apps, a Google Keep clone, and a decentralised app deployed on the Internet Computer.</p></div>
+        </li>
+        <li class="t-item reveal">
+          <span class="t-date mono">Feb 2023</span>
+          <div><h3>neoG Camp</h3><p>Joined the full stack bootcamp and committed to #151DaysOfCode. Started writing blog posts on JavaScript.</p></div>
+        </li>
+        <li class="t-item reveal">
+          <span class="t-date mono">2023</span>
+          <div><h3>Shipping in public</h3><p>FigureFrenzy (e-commerce), VacayGram (social media), a fitness tracker, Frontend Mentor challenges, Hacktoberfest, and freeCodeCamp's JavaScript Algorithms and Data Structures.</p></div>
+        </li>
+        <li class="t-item reveal">
+          <span class="t-date mono">Apr 2024</span>
+          <div><h3>Freelance frontend developer · Wemofy</h3><p>Built Converrto, a Next.js SaaS, and ProductQ, a marketing site scoring 100 for accessibility on Lighthouse.</p></div>
+        </li>
+        <li class="t-item t-big reveal">
+          <span class="t-date mono">Sep 2024 – Oct 2026</span>
+          <div>
+            <h3>RekiSe Marine · intern, then software engineer</h3>
+            <p>A real-time, GIS-based command and control platform for autonomous vessels. Live telemetry over WebSockets, OpenLayers mission planning, a depth chart fed 100 times a second, an end-to-end notification system, WebRTC camera feeds and a 722-bag telemetry pipeline.</p>
+          </div>
+        </li>
+        <li class="t-item reveal">
+          <span class="t-date mono">Jul 2026</span>
+          <div><h3>Engineering Log #001</h3><p>Went back to fundamentals and started documenting why things work, not just how to build them. Scope chains, closures, prototypes. <a href="#logbook">Read the logs ↓</a></p></div>
+        </li>
+        <li class="t-item reveal">
+          <span class="t-date mono">Sep – Oct 2026</span>
+          <div><h3>Two solo 24-hour hackathons</h3><p>HackerRank Orchestrate, twice. Built AI agents where the model reads and deterministic code decides. <a href="#hackathons">See them ↓</a></p></div>
+        </li>
+        <li class="t-item t-now reveal">
+          <span class="t-date mono">Now</span>
+          <div><h3>Building, learning, looking</h3><p>Shipped Tonight, finished Boot.dev courses on CI/CD, Git and AI coding, and I'm looking for my next team.</p></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- HACKATHONS -->
+    <section class="section" id="hackathons">
+      <div class="section-head reveal">
+        <span class="index mono">§03</span>
+        <h2>Hackathons</h2>
+        <p>24 hours, solo, real datasets. The rule I followed both times: the LLM never makes the decision.</p>
+      </div>
+      <div class="cards two">
+        <article class="card hack reveal">
+          <div class="card-top mono"><span>HackerRank Orchestrate</span><span>Sep 2026</span></div>
+          <h3>Buy or Wait?</h3>
+          <p>An AI financial agent that answers "can I afford this?". Gemini reads bills, receipts and messages into structured data, and a tested forecasting engine decides: pay in full, pay partly, use installments, or wait.</p>
+          <dl class="stats mono"><div><dt>requests answered</dt><dd>250 / 250</dd></div><div><dt>commits</dt><dd>53</dd></div><div><dt>tests</dt><dd>45</dd></div></dl>
+          <a class="link" href="https://github.com/Sonualam-bot/hackerrank-orchestrate" target="_blank" rel="noopener">Repository ↗</a>
+        </article>
+        <article class="card hack reveal">
+          <div class="card-top mono"><span>HackerRank Orchestrate</span><span>Oct 2026</span></div>
+          <h3>Ghost Data Still Exists</h3>
+          <p>A deletion-audit agent. The LLM handles user intent and screenshots, deterministic code runs the audit, and cached answers let anyone reproduce the results offline.</p>
+          <dl class="stats mono"><div><dt>tests</dt><dd>284</dd></div><div><dt>sample status</dt><dd>32 / 32</dd></div><div><dt>runs offline</dt><dd>yes</dd></div></dl>
+          <a class="link" href="https://github.com/Sonualam-bot/ghost-data-still-exists" target="_blank" rel="noopener">Repository ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- DSA GAMES -->
+    <section class="section" id="games">
+      <div class="section-head reveal">
+        <span class="index mono">§04</span>
+        <h2>Algo Games</h2>
+        <p>I learn data structures by turning each one into a game. Every game runs on one DSA idea.</p>
+      </div>
+      <div class="games">
+        <article class="game reveal">
+          <div class="game-art art-snake" aria-hidden="true"><canvas class="snake-canvas" width="280" height="140"></canvas></div>
+          <div class="game-body">
+            <span class="mono ds">doubly linked list</span>
+            <h3>Snake</h3>
+            <p>The body never moves. Each tick adds a new head and removes the tail, both in O(1).</p>
+            <button class="btn btn-solid" data-preview="https://algo-games-kappa.vercel.app/snake" data-title="Algo Games · Snake">Play</button>
+          </div>
+        </article>
+        <article class="game reveal">
+          <div class="game-art art-hanoi" aria-hidden="true">
+            <div class="peg"><i style="--w:70%"></i><i style="--w:55%"></i><i style="--w:40%"></i></div>
+            <div class="peg"></div>
+            <div class="peg"><i style="--w:25%"></i></div>
+          </div>
+          <div class="game-body">
+            <span class="mono ds">stack + recursion</span>
+            <h3>Tower of Hanoi</h3>
+            <p>Each peg is a stack. The Solve button plays back the optimal 2ⁿ − 1 moves found by recursion.</p>
+            <button class="btn btn-solid" data-preview="https://algo-games-kappa.vercel.app/hanoi" data-title="Algo Games · Tower of Hanoi">Play</button>
+          </div>
+        </article>
+      </div>
+
+      <h3 class="soon-title mono reveal">More coming soon</h3>
+      <ul class="soon reveal">
+        <li><b>Game of Life</b><span class="mono">bit manipulation</span></li>
+        <li><b>Minesweeper</b><span class="mono">DFS flood fill</span></li>
+        <li><b>Maze</b><span class="mono">BFS · union-find</span></li>
+        <li><b>Sudoku</b><span class="mono">backtracking</span></li>
+        <li><b>Ball Sort</b><span class="mono">stacks · BFS</span></li>
+        <li><b>Huarong Dao</b><span class="mono">BFS over states</span></li>
+      </ul>
+      <p class="games-repo reveal"><a class="link" href="https://github.com/Sonualam-bot/algo-games" target="_blank" rel="noopener">Algo Games on GitHub ↗</a></p>
+    </section>
+
+    <!-- LOGBOOK (X embeds) -->
+    <section class="section" id="logbook">
+      <div class="section-head reveal">
+        <span class="index mono">§05</span>
+        <h2>Engineering logbook</h2>
+        <p>A numbered series on X where I explain one fundamental at a time, usually something I tripped over while building.</p>
+      </div>
+      <div class="log-strip" id="logStrip">
+        <!-- Each entry shows a fallback card until X's embed script loads. -->
+        <div class="log"><span class="log-no mono">#007</span><blockquote class="twitter-tweet" data-dnt="true"><p>What's a symlink in node_modules, and why my monorepo needed a shared/ package. Written while building Tonight.</p><a href="https://twitter.com/md_sonu_alam/status/2121077527703879717">Read on X</a></blockquote></div>
+        <div class="log"><span class="log-no mono">#006</span><blockquote class="twitter-tweet" data-dnt="true"><p>Built Tower of Hanoi for Algo Games. "Never put a big ring on a small one" is just: peek both tops, compare.</p><a href="https://twitter.com/md_sonu_alam/status/2112055872205828163">Read on X</a></blockquote></div>
+        <div class="log"><span class="log-no mono">#005</span><blockquote class="twitter-tweet" data-dnt="true"><p>Snake is just a doubly linked list. Each tick is two O(1) operations: addFirst and removeLast.</p><a href="https://twitter.com/md_sonu_alam/status/2104304300017295711">Read on X</a></blockquote></div>
+        <div class="log"><span class="log-no mono">#004</span><blockquote class="twitter-tweet" data-dnt="true"><p>JavaScript prototypes: the memory problem they were invented to solve.</p><a href="https://twitter.com/md_sonu_alam/status/2087642522524983485">Read on X</a></blockquote></div>
+        <div class="log"><span class="log-no mono">#003</span><blockquote class="twitter-tweet" data-dnt="true"><p>How understanding closures made React finally click.</p><a href="https://twitter.com/md_sonu_alam/status/2081780398854705628">Read on X</a></blockquote></div>
+        <div class="log"><span class="log-no mono">#002</span><blockquote class="twitter-tweet" data-dnt="true"><p>How JavaScript actually resolves variables, and the data structure behind the scope chain.</p><a href="https://twitter.com/md_sonu_alam/status/2079951019845599644">Read on X</a></blockquote></div>
+        <div class="log"><span class="log-no mono">#001</span><blockquote class="twitter-tweet" data-dnt="true"><p>Why I'm going back to fundamentals and documenting it in public.</p><a href="https://twitter.com/md_sonu_alam/status/2079648133894819850">Read on X</a></blockquote></div>
+      </div>
+      <div class="strip-controls reveal">
+        <button class="icon-btn" type="button" data-strip="-1" aria-label="Previous logs">←</button>
+        <button class="icon-btn" type="button" data-strip="1" aria-label="Next logs">→</button>
+        <a class="link" href="https://x.com/md_sonu_alam" target="_blank" rel="noopener">Follow on X ↗</a>
+      </div>
+    </section>
+
+    <!-- ARTICLES -->
+    <section class="section" id="articles">
+      <div class="section-head reveal">
+        <span class="index mono">§06</span>
+        <h2>Articles I like</h2>
+        <p>The pieces I keep going back to on JavaScript, React and the browser.</p>
+      </div>
+      <ul class="articles">
+        <li class="reveal"><a href="https://overreacted.io/a-complete-guide-to-useeffect/" target="_blank" rel="noopener"><span class="a-title">A Complete Guide to useEffect</span><span class="a-by mono">Dan Abramov</span><span class="a-tag mono">React</span></a></li>
+        <li class="reveal"><a href="https://react.dev/learn/you-might-not-need-an-effect" target="_blank" rel="noopener"><span class="a-title">You Might Not Need an Effect</span><span class="a-by mono">React docs</span><span class="a-tag mono">React</span></a></li>
+        <li class="reveal"><a href="https://www.joshwcomeau.com/react/why-react-re-renders/" target="_blank" rel="noopener"><span class="a-title">Why React Re-Renders</span><span class="a-by mono">Josh W. Comeau</span><span class="a-tag mono">Performance</span></a></li>
+        <li class="reveal"><a href="https://overreacted.io/before-you-memo/" target="_blank" rel="noopener"><span class="a-title">Before You memo()</span><span class="a-by mono">Dan Abramov</span><span class="a-tag mono">Performance</span></a></li>
+        <li class="reveal"><a href="https://jakearchibald.com/2015/tasks-microtasks-queues-and-schedules/" target="_blank" rel="noopener"><span class="a-title">Tasks, microtasks, queues and schedules</span><span class="a-by mono">Jake Archibald</span><span class="a-tag mono">JavaScript</span></a></li>
+        <li class="reveal"><a href="https://web.dev/articles/optimize-long-tasks" target="_blank" rel="noopener"><span class="a-title">Optimize long tasks</span><span class="a-by mono">web.dev</span><span class="a-tag mono">Browser</span></a></li>
+        <li class="reveal"><a href="https://overreacted.io/react-as-a-ui-runtime/" target="_blank" rel="noopener"><span class="a-title">React as a UI Runtime</span><span class="a-by mono">Dan Abramov</span><span class="a-tag mono">React</span></a></li>
+        <li class="reveal"><a href="https://kentcdodds.com/blog/application-state-management-with-react" target="_blank" rel="noopener"><span class="a-title">Application State Management with React</span><span class="a-by mono">Kent C. Dodds</span><span class="a-tag mono">State</span></a></li>
+        <li class="reveal"><a href="https://tkdodo.eu/blog/practical-react-query" target="_blank" rel="noopener"><span class="a-title">Practical React Query</span><span class="a-by mono">TkDodo</span><span class="a-tag mono">Data fetching</span></a></li>
+        <li class="reveal"><a href="https://www.joshwcomeau.com/css/interactive-guide-to-flexbox/" target="_blank" rel="noopener"><span class="a-title">An Interactive Guide to Flexbox</span><span class="a-by mono">Josh W. Comeau</span><span class="a-tag mono">CSS</span></a></li>
+      </ul>
+    </section>
+
+    <!-- CERTIFICATIONS + GITHUB -->
+    <section class="section split" id="proof">
+      <div>
+        <div class="section-head reveal">
+          <span class="index mono">§07</span>
+          <h2>Certifications</h2>
+        </div>
+        <ul class="certs">
+          <li class="reveal"><a href="https://www.boot.dev/certificates/ca2246b3-4f28-40a2-9424-29a384e5b98a" target="_blank" rel="noopener"><span>AI Coding with OpenCode</span><span class="mono">Boot.dev · Nov 2026</span></a></li>
+          <li class="reveal"><a href="https://www.boot.dev/certificates/2dcb2ccb-bbd0-404b-84b4-cfaebf07a261" target="_blank" rel="noopener"><span>CI/CD with GitHub Actions, Docker and TypeScript</span><span class="mono">Boot.dev · Nov 2026</span></a></li>
+          <li class="reveal"><a href="https://www.boot.dev/certificates/2ea34c7f-2e9a-4e6e-99d7-4415c5c7a50f" target="_blank" rel="noopener"><span>Learn Git</span><span class="mono">Boot.dev · Oct 2026</span></a></li>
+          <li class="reveal"><a href="https://www.boot.dev/certificates/6b2902fc-0553-411d-8bfd-e77651ff4deb" target="_blank" rel="noopener"><span>Introduction to Programming Using Python</span><span class="mono">Boot.dev · Oct 2026</span></a></li>
+          <li class="reveal"><a href="https://www.boot.dev/certificates/7c475c75-f722-4778-930a-083a25dc541f" target="_blank" rel="noopener"><span>Learn Linux</span><span class="mono">Boot.dev · Oct 2026</span></a></li>
+          <li class="reveal"><a href="https://www.freecodecamp.org/certification/fcc5351a9fe-fd4b-4488-ad37-96dbdfb46e42/javascript-algorithms-and-data-structures" target="_blank" rel="noopener"><span>JavaScript Algorithms and Data Structures</span><span class="mono">freeCodeCamp · Aug 2023</span></a></li>
+          <li class="reveal"><a href="https://drive.google.com/file/d/10Ady1Oa9U2ZqhqRv7N0FzCgWbGbqp0K_/view?usp=sharing" target="_blank" rel="noopener"><span>Full Stack Web Development Bootcamp</span><span class="mono">neoG Camp · 2023</span></a></li>
+        </ul>
+      </div>
+
+      <div id="github">
+        <div class="section-head reveal">
+          <span class="index mono">§08</span>
+          <h2>On GitHub</h2>
+        </div>
+        <div class="gh card reveal">
+          <div class="gh-head">
+            <img src="assets/avatar.jpg" alt="" width="56" height="56">
+            <div>
+              <a class="gh-name" href="https://github.com/Sonualam-bot" target="_blank" rel="noopener">Sonualam-bot ↗</a>
+              <p class="gh-bio">"The most disastrous thing that you can ever learn is your first programming language."</p>
+            </div>
+          </div>
+          <dl class="stats mono" id="ghStats">
+            <div><dt>public repos</dt><dd data-gh="public_repos">130</dd></div>
+            <div><dt>on GitHub since</dt><dd>2020</dd></div>
+            <div><dt>latest push</dt><dd data-gh="latest">–</dd></div>
+          </dl>
+          <img class="gh-chart" src="https://ghchart.rshah.org/ff4f00/Sonualam-bot" alt="GitHub contribution chart for Sonualam-bot over the last year" loading="lazy">
+          <ul class="gh-repos" id="ghRepos" aria-label="Recently updated repositories"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESUME -->
+    <section class="section resume reveal" id="resume">
+      <div class="resume-card">
+        <div>
+          <span class="index mono">§09</span>
+          <h2>Resume</h2>
+          <p>One page, updated December 2026.</p>
+        </div>
+        <div class="resume-actions">
+          <button class="btn" data-preview="assets/MdSonuAlam_Resume.pdf" data-title="MdSonuAlam_Resume.pdf">View here</button>
+          <a class="btn btn-solid" href="assets/MdSonuAlam_Resume.pdf" download>Download PDF ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section contact" id="contact">
+      <div class="section-head reveal">
+        <span class="index mono">§10</span>
+        <h2>Say hello</h2>
+        <p>Write your message here and I'll open it in Gmail, already filled in. You just press send.</p>
+      </div>
+      <form class="form reveal" id="contactForm" novalidate>
+        <div class="row">
+          <label>Your name<input name="name" type="text" autocomplete="name" required placeholder="Priya from Acme"></label>
+          <label>Subject<input name="subject" type="text" required placeholder="Frontend role at Acme"></label>
+        </div>
+        <label>Message<textarea name="message" rows="6" required placeholder="Hi Sonu, we're hiring for..."></textarea></label>
+        <div class="form-foot">
+          <button class="btn btn-solid" type="submit">Open in Gmail ↗</button>
+          <a class="link" id="mailtoLink" href="mailto:sonualam1599@gmail.com">or use your default mail app</a>
+          <span class="form-msg mono" id="formMsg" role="status"></span>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <span>© 2026 Md Sonu Alam</span>
+    <span>Hand-written HTML, CSS and JS. No framework, no build step.</span>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <!-- In-page browser window -->
+  <dialog class="browser" id="browser" aria-labelledby="browserTitle">
+    <div class="b-chrome">
+      <div class="b-lights">
+        <button class="light red" type="button" data-close aria-label="Close preview"></button>
+        <span class="light yellow" aria-hidden="true"></span>
+        <button class="light green" type="button" id="bMax" aria-label="Toggle full size"></button>
+      </div>
+      <div class="b-bar mono">
+        <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span id="browserUrl">about:blank</span>
+      </div>
+      <div class="b-tools">
+        <button class="icon-btn small" type="button" id="bReload" aria-label="Reload preview">↻</button>
+        <a class="btn small" id="bOpen" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+        <button class="icon-btn small" type="button" data-close aria-label="Close preview">✕</button>
+      </div>
+    </div>
+    <h2 class="sr-only" id="browserTitle">Live preview</h2>
+    <div class="b-view">
+      <div class="b-loading mono" id="bLoading"><span class="spinner"></span><span id="bNote">Loading…</span></div>
+      <iframe id="browserFrame" title="Live project preview" referrerpolicy="no-referrer" allow="fullscreen; clipboard-write" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-pointer-lock allow-modals allow-downloads"></iframe>
+    </div>
+  </dialog>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
